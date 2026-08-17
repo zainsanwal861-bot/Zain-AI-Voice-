@@ -1,0 +1,115 @@
+ <!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAIN - AI Voice Generator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background-color: #1e1e1e;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 500px;
+        }
+        h1 {
+            color: #00d2ff;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        textarea, select, button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background-color: #2a2a2a;
+            color: #fff;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        button {
+            background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+            border: none;
+            color: white;
+            font-weight: bold;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .audio-player {
+            margin-top: 25px;
+            text-align: center;
+            background: #2a2a2a;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+        .download-btn {
+            display: inline-block;
+            margin-top: 10px;
+            color: #00d2ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>ZAIN Voice Generator</h1>
+    <form method="POST">
+        <label for="text">تحریر (Text) لکھیں:</label>
+        <textarea name="text" id="text" placeholder="یہاں اپنا جملہ یا پیراگراف لکھیں..." required></textarea>
+
+        <label for="voice_option">آواز منتخب کریں (10 نیچرل آوازیں):</label>
+        <select name="voice_option" id="voice_option">
+            {% for key, val in voices.items() %}
+                <option value="{{ key }}">{{ key }}. {{ val.name }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">آواز جنریٹ کریں</button>
+    </form>
+
+    {% if audio_file %}
+    <div class="audio-player">
+        <h3>آپ کی آواز تیار ہے!</h3>
+        <audio controls autoplay>
+            <source src="{{ url_for('static', filename='audio/' + audio_file) }}" type="audio/mp3">
+            آپ کا براؤزر آڈیو پلیئر کو سپورٹ نہیں کرتا۔
+        </audio>
+        <br>
+        <a class="download-btn" href="{{ url_for('download_file', filename=audio_file) }}">ڈاؤن لوڈ کریں (MP3)</a>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
